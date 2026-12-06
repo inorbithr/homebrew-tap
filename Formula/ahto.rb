@@ -2,7 +2,6 @@
 class Ahto < Formula
   desc "Ask questions of your code with SQL: crawl git repositories into a local lake"
   homepage "https://ahto.dev"
-  version "0.1.8"
   license "Apache-2.0"
 
   depends_on "git" # crawl runs git
