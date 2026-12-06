@@ -5,6 +5,8 @@ class Ahto < Formula
   version "0.1.8"
   license "Apache-2.0"
 
+  depends_on "git" # crawl runs git
+
   on_macos do
     on_arm do
       url "https://github.com/inorbithr/ahto/releases/download/v0.1.8/ahto-darwin-arm64.tar.gz"
@@ -26,8 +28,6 @@ class Ahto < Formula
       sha256 "a9492b7060eb605555e41ffcfb68a2db3411e38755a63fc1290e6dc5ebbc4ada"
     end
   end
-
-  depends_on "git" # crawl runs git
 
   def install
     bin.install "ahto"
