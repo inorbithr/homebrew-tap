@@ -1,4 +1,4 @@
-# Written by scripts/formula.sh for ahto 0.2.5; regenerated on every release, not edited by hand.
+# Written by scripts/formula.sh for ahto 0.2.6; regenerated on every release, not edited by hand.
 class Ahto < Formula
   desc "Ask questions of your code with SQL: crawl git repositories into a local lake"
   homepage "https://ahto.dev"
@@ -8,23 +8,23 @@ class Ahto < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.5/ahto-darwin-arm64.tar.gz"
-      sha256 "7d006c5189e6724081f66bfcfcec1ae1f768cda129a288871eb8959d5bf71728"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.6/ahto-darwin-arm64.tar.gz"
+      sha256 "09606068889ea0d91bb2a10e283711a4bced911a31a26e17c834e85269202f31"
     end
     on_intel do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.5/ahto-darwin-amd64.tar.gz"
-      sha256 "7b00bcb3692846d6ceb586f38a7f2134fe75d9e2698560ec3b5e6eabbf41eabb"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.6/ahto-darwin-amd64.tar.gz"
+      sha256 "55e3618b86a4ecd06fddec03f8a284c34314e0a545e168caf738b67b6f81369d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.5/ahto-linux-arm64.tar.gz"
-      sha256 "9d3d5fbc2c6f25b6e1891858c1920251648f88a1ce793b3b878f085d53f4aaf9"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.6/ahto-linux-arm64.tar.gz"
+      sha256 "3c3d5d47c97130c02642c844d46261442d43c63a424c1fd4b65103e4c79b58af"
     end
     on_intel do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.5/ahto-linux-amd64.tar.gz"
-      sha256 "396b5ba6359a351285e91447c38f48253b69dfb0af1b4e94803cb405cdaf294d"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.6/ahto-linux-amd64.tar.gz"
+      sha256 "3fc271a731048579d2c634c07e5112e2fd866b2786681cf49aa0c0e01b6ebdfb"
     end
   end
 
