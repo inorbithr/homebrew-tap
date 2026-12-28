@@ -1,4 +1,4 @@
-# Written by scripts/formula.sh for ahto 0.2.12; regenerated on every release, not edited by hand.
+# Written by scripts/formula.sh for ahto 0.2.13; regenerated on every release, not edited by hand.
 class Ahto < Formula
   desc "Ask questions of your code with SQL: crawl git repositories into a local lake"
   homepage "https://ahto.dev"
@@ -8,28 +8,30 @@ class Ahto < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.12/ahto-darwin-arm64.tar.gz"
-      sha256 "81384abc906e180470271cfabc3119df95fd21ccd665ea79c95012c2393b3b98"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.13/ahto-darwin-arm64.tar.gz"
+      sha256 "f15ee571fed3843bd60431dd7377c7d65a34250a92c23275e05c73d3e848bf73"
     end
     on_intel do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.12/ahto-darwin-amd64.tar.gz"
-      sha256 "833368f1ecabf8004401ee577f549cd0d53f6a0b69bc5f283a8d1e560796e2d3"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.13/ahto-darwin-amd64.tar.gz"
+      sha256 "1a358dc72fb21ccbde9975e001bb5e64c32a5fcad8465eb9015337a942adc477"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.12/ahto-linux-arm64.tar.gz"
-      sha256 "d5bbffa16835154869e275340824734a8f98030af08e180b63ff302a02d7c64e"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.13/ahto-linux-arm64.tar.gz"
+      sha256 "a22b5264de1c5e516f15e2f802fa1141e887ed7e975e90df548edd97d48d1b9d"
     end
     on_intel do
-      url "https://github.com/inorbithr/ahto/releases/download/v0.2.12/ahto-linux-amd64.tar.gz"
-      sha256 "dd3efd1e22bf35950f5aedb54f22867ebfc9529e3d072c28eb31f0bfb5ce3ecb"
+      url "https://github.com/inorbithr/ahto/releases/download/v0.2.13/ahto-linux-amd64.tar.gz"
+      sha256 "9fbf8e4e596dae6e8588cd6e2c67e7e538b75197f12d8842dd8a0cefa73fc885"
     end
   end
 
   def install
     bin.install "ahto"
+    # Homebrew keeps LICENSE and NOTICE by itself.
+    prefix.install "THIRD_PARTY_LICENSES.txt"
   end
 
   test do
