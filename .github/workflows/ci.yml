@@ -1,5 +1,7 @@
 # Check the formula on macOS and Linux: style, a strict audit, then install it from the
-# release archives and run its test. `ci-ok` is the one required check.
+# release archives and run its test. A pull request tests the formulas it changes, or all when it
+# changes none, so an outage of one product's site does not hold back another; main tests all.
+# `ci-ok` is the one required check.
 name: ci
 
 on:
@@ -23,19 +25,31 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
+      pull-requests: read
     strategy:
       fail-fast: false
       matrix:
         os: [macos-15, ubuntu-24.04]
     steps:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
-      - name: Check every formula
+      - name: Check the formulas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
         run: |
           shopt -s nullglob
           formulae=("$(brew --repository inorbithr/tap)"/Formula/*.rb)
           if [ ${#formulae[@]} -eq 0 ]; then echo "no formula yet"; exit 0; fi
+          changed=""
+          if [ -n "$PULL" ]; then
+            changed="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL/files" --jq '.[] | select(.status != "removed") | .filename | select(test("^Formula/[^/]+[.]rb$"))')"
+          fi
           brew style inorbithr/tap
           for f in "${formulae[@]}"; do
+            if [ -n "$changed" ] && ! grep -qxF "Formula/$(basename "$f")" <<<"$changed"; then
+              echo "not changed here, main tests it: $(basename "$f")"
+              continue
+            fi
             name="inorbithr/tap/$(basename "$f" .rb)"
             brew audit --strict --online --formula "$name"
             brew install --formula "$name"
